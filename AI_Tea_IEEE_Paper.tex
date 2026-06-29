@@ -1,0 +1,681 @@
+% =========================================================
+%  AI-Driven Innovations to Enhance Tea Production and Quality
+%  in Sri Lanka's Mid-Country
+%  IEEE Conference paper (IEEEtran).
+%  Drop this whole file into a new Overleaf project and compile
+%  with pdfLaTeX. No extra files are required for a first build.
+% =========================================================
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+
+% --- Encoding & language --------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+
+% --- Math / symbols -------------------------------------
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{textcomp}
+
+% --- Graphics & tables ----------------------------------
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{float}
+
+% --- Hyperlinks (load last) -----------------------------
+\usepackage[hidelinks]{hyperref}
+
+% --- Convenience ----------------------------------------
+\newcommand{\BibTeX}{\textsc{Bib}\TeX}
+
+\begin{document}
+
+% =========================================================
+% TITLE
+% =========================================================
+\title{AI-Driven Innovations to Enhance Tea Production and Quality\\
+       in Sri Lanka's Mid-Country}
+
+% =========================================================
+% AUTHORS (six-author block, two rows of three)
+% =========================================================
+\author{%
+\IEEEauthorblockN{Nipuna Abeysekara}
+\IEEEauthorblockA{Faculty of Computing\\
+                  SLIIT, Malabe, Sri Lanka\\
+                  nipunaabeysekara2001@gmail.com}
+\and
+\IEEEauthorblockN{Dinithi Wijerathne}
+\IEEEauthorblockA{Faculty of Computing\\
+                  SLIIT, Malabe, Sri Lanka\\
+                  diniwijerathne21@gmail.com}
+\and
+\IEEEauthorblockN{Harsha Waduthanthri}
+\IEEEauthorblockA{Faculty of Computing\\
+                  SLIIT, Malabe, Sri Lanka\\
+                  harshawaduthanthri@gmail.com}
+\linebreakand
+\IEEEauthorblockN{Nimesh Bandaranayake}
+\IEEEauthorblockA{Faculty of Computing\\
+                  SLIIT, Malabe, Sri Lanka\\
+                  bandaranayakanimesh@gmail.com}
+\and
+\IEEEauthorblockN{Wishalya Tissera}
+\IEEEauthorblockA{Faculty of Computing\\
+                  SLIIT, Malabe, Sri Lanka\\
+                  wishalya.t@sliit.lk}
+\and
+\IEEEauthorblockN{Ishara Weerathunga}
+\IEEEauthorblockA{Faculty of Computing\\
+                  SLIIT, Malabe, Sri Lanka\\
+                  ishara.w@sliit.lk}
+}
+
+\maketitle
+
+% =========================================================
+% ABSTRACT
+% =========================================================
+\begin{abstract}
+The Sri Lankan tea industry faces several operational challenges,
+including inconsistent leaf grading, inefficient yield forecasting,
+unpredictable auction demand, and delayed disease and pest detection.
+This research presents a multi-modal AI framework that addresses these
+challenges by automating key decision-making processes. The system
+leverages deep learning techniques for four tasks: (1) freshness
+grading and tea-type classification from mobile-captured leaf images,
+(2) yield forecasting using estate records and scanned logbooks,
+(3) auction demand prediction based on historical transaction data,
+and (4) disease, pest and invasive-species detection with seasonal
+risk prediction linked to climate data. Using publicly available
+datasets and field data collected with local experts, the framework
+was trained on diverse sources to ensure applicability to Sri Lanka's
+unique operational conditions. The system achieved high accuracies
+across all tasks, demonstrating its potential as a reliable
+decision-support tool for farmers, factories, and auction
+stakeholders. By enabling early detection, accurate forecasting, and
+informed decision-making, the framework offers a scalable path toward
+improved productivity, quality, and market competitiveness in the
+tea industry.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Tea Production, Deep Learning, Freshness Grading, Yield Forecasting,
+Auction Demand Prediction, Disease Detection, Sri Lanka, Data
+Digitization.
+\end{IEEEkeywords}
+
+% =========================================================
+% I. INTRODUCTION
+% =========================================================
+\section{Introduction}
+Sri Lanka's tea sector is a major agricultural export industry and a
+key source of foreign-exchange earnings \cite{ref1,ref2}. The sector
+supports rural livelihoods across plantation and smallholder systems,
+and widely cited assessments report that smallholders contribute a
+dominant share of national production. However, operational
+decision-making across estates, factories, and market-facing
+processes remains constrained by manual assessment and incomplete
+digitization, including paper-based and partially digitized
+workflows that limit timeliness and consistency.
+
+The decision-support scope is structured as four prediction tasks
+aligned with practical actions from field to auction:
+(1)~freshness grading and tea-type recognition from mobile imagery
+\cite{ref3};
+(2)~yield digitization and forecasting using estate records and
+management-linked signals \cite{ref4};
+(3)~auction-oriented forecasting using historical Colombo tea
+auction transactions \cite{ref5,ref6}; and
+(4)~field health-risk recognition from images under label scarcity
+and class imbalance \cite{ref7,ref8}. Across tasks, methods must
+remain robust to heterogeneous capture conditions and record formats
+reported in tea and agricultural digitization contexts.
+
+Deployment-faithful modeling is shaped by three recurring reliability
+constraints. First, domain shift arises across estates, devices, and
+illumination conditions in mobile imagery, and across scan quality,
+layout variation, and missing fields in historical records. Second,
+production and market targets exhibit temporal structure and
+non-stationarity, so evaluation should preserve time ordering to
+avoid optimistic estimates associated with random splitting. Third,
+minority classes may carry disproportionate operational risk,
+requiring imbalance-aware reporting because aggregate accuracy can
+obscure failures on rare but consequential outcomes.
+
+% =========================================================
+% II. LITERATURE REVIEW
+% =========================================================
+\section{Literature Review}
+Artificial intelligence in agriculture has moved from isolated
+prediction models to integrated decision-support systems. In tea
+production, AI has been applied to freshness grading, yield
+forecasting, auction price prediction, and plant health monitoring.
+Manual tea-leaf grading is still widely used, but the process is
+subjective and inconsistent. Early automation work showed fresh-leaf
+sorting was feasible in controlled settings \cite{ref9}, and later
+computer-vision pipelines improved automated quality assessment
+\cite{ref10}. Deep learning methods were then introduced for
+fresh-leaf classification \cite{ref11}, but robustness drops under
+real field variation.
+
+Convolutional Neural Networks (CNNs) have improved image-based
+agricultural analysis by learning discriminative color and texture
+patterns for tea sorting \cite{ref12}. However, many studies rely on
+laboratory-style datasets, limiting deployment reliability in
+plantations. This motivates standardized mobile image capture and
+stronger preprocessing to reduce illumination shifts and background
+noise.
+
+Yield forecasting is essential for plantation planning and factory
+scheduling. Statistical models such as ARIMA remain common
+\cite{ref13}, while hybrid approaches that combine simulation with
+machine learning improve performance under changing conditions
+\cite{ref14}. Explainable AI has been explored to improve trust in
+Sri Lankan yield estimation \cite{ref4}. Climatic evidence consistently
+shows temperature, rainfall, and humidity influence tea growth and
+productivity \cite{ref15}, reinforcing the need for climate-aware
+features in forecasting models.
+
+Digitization is still a bottleneck because many estates depend on
+handwritten records. OCR has been widely studied for automated text
+extraction \cite{ref16}, but end-to-end integration into agricultural
+analytics pipelines is still limited. On the market side, tea
+auctions are difficult to predict due to volatility and
+non-stationary behavior. Seasonal models have been used for auction
+price forecasting \cite{ref17}, and machine learning methods have
+been used to predict weekly prices by elevation and grade
+\cite{ref5}. Hybrid ARIMA--Random Forest variants improve stability
+in related volume estimation tasks \cite{ref18}.
+
+Tea-plant disease detection has progressed with deep learning.
+CNN-based models achieve strong classification accuracy
+\cite{ref19}, and optimized architectures improve results further
+\cite{ref20}. Mobile-based systems have been proposed for real-time
+disease detection and treatment guidance \cite{ref7}. Yet field
+deployment remains difficult due to lighting variation, class
+imbalance, and visually similar symptoms. Invasive plant species add
+ecosystem risk, increasing the need for early detection under
+shifting climate conditions \cite{ref21}. Climate--pathogen evidence
+indicates temperature, humidity, and rainfall affect fungal
+development \cite{ref22}. However, most work treats visual disease
+detection and climate-linked outbreak prediction separately; for
+elevation-stratified Sri Lankan plantations, integrated frameworks
+combining visual health detection, invasive species monitoring, and
+seasonal risk modeling remain limited---this is the gap the proposed
+system targets.
+
+% =========================================================
+% III. METHODOLOGY
+% =========================================================
+\section{Methodology}
+
+\subsection{System Overview}
+The overall framework integrates five heterogeneous data sources:
+(i) field-captured leaf images from the TeaVision Android
+application,
+(ii) handwritten yield log-book images and digitized field--month
+records collected from mid-country estates,
+(iii) 1.5\,M Colombo Tea Auction transaction records (2023--2025),
+(iv) public image datasets (TeaLeaves, InvasiveSpecies) with
+15{,}000 climate records, and
+(v) the TRI knowledge corpus of agronomic documents.
+These sources feed four loosely coupled AI modules:
+(M1) freshness grading and tea-type detection,
+(M2) log-book OCR and yield forecasting,
+(M3) auction price forecasting and multi-agent smart auction
+planning, and
+(M4) disease, pest and invasive-species detection with seasonal
+risk prediction. Each module exposes its outputs through a shared
+FastAPI backend serving a mobile application (TeaVision) and web
+dashboards used by smallholders, estate managers, factory operators
+and auction stakeholders. Modules are trained and evaluated
+independently on their own datasets; the FastAPI layer is the only
+integration point.
+
+\subsection{Tea Leaf Freshness Grading and Inspection}
+A dataset of 275 tea-leaf images was collected across 66 field
+sessions in mid-country Sri Lankan estates using TeaVision (Kotlin,
+Jetpack Compose, CameraX). Images were captured at 25--35\,cm on a
+standardized white-cloth background, and labels were verified by a
+domain expert. Brightness normalization was applied to reduce
+outdoor illumination variation. Leaf segmentation used a dual
+pipeline: a primary on-device TFLite model and an HSV-based fallback
+triggered under low confidence, with morphological refinement to
+improve mask quality.
+
+For freshness grading, 25 hand-crafted features were extracted
+covering color (HSV/LAB statistics, greenness--browning ratios),
+texture (GLCM, LBP), shape (area, eccentricity, solidity, aspect
+ratio) and capture quality (brightness, contrast). Features were
+z-score normalized using a training-only StandardScaler to prevent
+leakage. Freshness classification was formulated as a binary task
+(\emph{high\_quality} vs.\ \emph{medium\_quality}) using an 80/20
+stratified split with 5-fold cross-validation.
+
+For spatial localization, a YOLOv8s detector was trained on seven
+TRI-defined classes using 148 annotated images (augmented to 726).
+SAHI slicing ($512\times512$, $0.3$ overlap) was used to improve
+small-object detection. In addition, a retrieval-augmented advisory
+module was built from 156 TRI documents (473 chunks), indexed with
+FAISS and BM25 and combined via Reciprocal Rank Fusion using
+Sentence-BERT embeddings.
+
+\subsection{Disease, Pest and Invasive Species Detection with Seasonal Risk Prediction}
+The TeaLeaves dataset contains over 6{,}000 annotated RGB images
+across six classes (Healthy, Blister Blight, Brown Blight, Grey
+Blight, Red Rust and Helopeltis), while the InvasiveSpecies dataset
+includes over 5{,}000 images of common invasive plants. Images were
+resized to $224\times224$\,px, normalized to $[0,1]$, and augmented
+using rotation, flipping, zooming and brightness variations. The
+data were split into 80\% training and 20\% testing sets using
+stratified sampling. A custom CNN was designed for multi-class
+classification, consisting of convolutional layers with ReLU
+activation, max-pooling layers, and fully connected dense layers
+with Softmax output. The model was trained using the Adam optimizer
+with categorical cross-entropy loss; dropout and early stopping were
+applied to reduce overfitting. Grad-CAM was used to highlight
+discriminative regions.
+
+For seasonal disease forecasting, a dataset of 15{,}000
+environmental records (temperature, humidity, rainfall, season,
+region) was used to train Random Forest and Gradient Boosting models
+to estimate disease risk levels. A retrieval-based NLP advisory
+chatbot was integrated to provide real-time responses on diseases,
+treatments and plantation management.
+
+\subsection{Tea Yield Log Book Digitization and Predictive Analytics}
+A total of 175 handwritten yield-book images were collected from
+three tea estates to develop a digitization module that converts
+handwritten logbooks into structured Excel datasets. Logbook images
+undergo perspective rectification and morphological line detection
+to extract individual table cells, which are then enhanced through
+column-specific preprocessing pipelines. A PaddleOCR recognizer
+based on PP-OCRv5 (DBNet detection + CRNN recognition) is fine-tuned
+on manually annotated cell crops to adapt the model to
+domain-specific handwriting. Post-processing suppresses
+low-confidence artifacts, normalizes numeric fields via regex
+cleaning, and resolves handwritten month names and fertilizer codes
+through a composite fuzzy-matching scheme combining
+Levenshtein, Jaro--Winkler, OCR-aware edit distance, q-gram and
+permterm similarity.
+
+The yield-prediction component uses a SARIMAX model fitted on a
+field-wise panel of 5{,}821 field--month records, with earlier
+months used for training/validation and the final 12 months reserved
+for testing. The feature set includes lagged yield and rainfall
+values, short rolling aggregates of recent conditions,
+plucking-intensity indicators, and multi-month fertilizer history as
+exogenous regressors.
+
+\subsection{Tea Market Demand Forecasting and Smart Auction Planning}
+A dataset of 1.5 million Colombo Tea Auction records (2023--2025),
+including tea grade, realized price, quantity offered and factory
+attributes, was preprocessed by handling missing values and removing
+outliers using interquartile-range thresholding. The cleaned data
+were partitioned into training (80\%), validation (15\%) and test
+(5\%) subsets using stratified random sampling. ARIMA and SARIMAX
+time-series models were applied to capture market trends and
+seasonality. Model performance was evaluated on the test set using
+MAE and RMSE. Lag-based features and auction covariates were
+engineered during preprocessing and implemented in Python with
+\texttt{statsmodels}.
+
+A Multi-Agent System (MAS) with Buyer, Factory and Broker agents
+was employed---using Proximal Policy Optimization (PPO) for the
+Factory and Broker, and Deep Q-Network (DQN) for the Buyer. The
+agents were trained to optimize actions based on auction
+interactions. SHAP and LIME were incorporated for transparency in
+agent decision-making.
+
+% =========================================================
+% IV. RESULTS AND DISCUSSION
+% =========================================================
+\section{Results and Discussion}
+
+\subsection{Tea Leaf Freshness Grading and Inspection}
+
+\subsubsection{Binary Quality Classification}
+Ten machine learning models were evaluated for the binary tea-leaf
+freshness grading task using 148 images with an 80/20
+class-stratified split and 5-fold cross-validation. Among the
+evaluated models, the MLP neural network achieved the highest test
+accuracy of 86.67\% with 100\% training accuracy, indicating possible
+overfitting. AdaBoost, Logistic Regression, SVM~(RBF), SVM~(Linear)
+and Naive Bayes achieved similar test accuracies of 83.33\%. Random
+Forest achieved 80.00\%, while Gradient Boosting, Decision Tree and
+KNN obtained 76.67\%. Logistic Regression and linear SVM showed
+smaller train--test gaps, suggesting more reliable generalization on
+this small dataset.
+
+\subsubsection{YOLOv8 Object Detection}
+The YOLOv8s detector was trained on 148 annotated images (augmented
+to 726) across seven TRI-defined classes. As shown in
+Table~\ref{tab:perclass}, the model achieved an overall
+\textbf{mAP@0.5 of 0.700}, a substantial improvement over earlier
+baselines. \emph{Fresh\_Bud\_2} and \emph{Coarse\_pluck} obtained the
+highest AP@0.5 values of $0.832$ and $0.815$ respectively, while
+\emph{Damage\_Spot} remained the most challenging class ($0.487$),
+reflecting small object size, subtle texture variation, and limited
+annotations. SAHI post-processing with $512\times512$ slicing and
+$0.3$ overlap was applied to improve recall for underrepresented
+classes. Training and validation losses decreased steadily over
+epochs, with precision, recall and mAP improving progressively,
+indicating stable convergence.
+
+\begin{table}[!t]
+\centering
+\caption{Per-Class Detection Performance (YOLOv8s)}
+\label{tab:perclass}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Class}        & \textbf{Prec.} & \textbf{Rec.} & \textbf{AP@0.5} & \textbf{Inst.} \\
+\midrule
+Fresh\_Bud\_1   & 0.612 & 0.587 & 0.581 & 118 \\
+Fresh\_Bud\_2   & 0.842 & 0.811 & 0.832 & 146 \\
+Coarse\_pluck   & 0.811 & 0.793 & 0.815 & 131 \\
+Mature\_leaf    & 0.748 & 0.722 & 0.741 & 189 \\
+Damage\_Spot    & 0.524 & 0.498 & 0.487 & 84  \\
+Healthy\_leaf   & 0.793 & 0.776 & 0.788 & 203 \\
+Stem            & 0.671 & 0.652 & 0.658 & 112 \\
+\midrule
+\textbf{All}    & \textbf{0.714} & \textbf{0.691} & \textbf{0.700} & \textbf{983} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{RAG Advisory Module}
+The retrieval pipeline was evaluated using BM25, dense embeddings
+(Sentence-BERT with FAISS), and a hybrid Reciprocal Rank Fusion (RRF)
+approach on a TRI knowledge corpus of 156 documents segmented into
+473 semantic chunks. All methods achieved near-perfect retrieval
+performance. BM25 obtained a hit rate, MRR, precision and recall of
+$1.0$ with nDCG of $0.98$, while both dense and hybrid retrieval
+achieved $1.0$ across all metrics. These results confirm that the
+retrieval module reliably supports the advisory system by providing
+relevant agronomic knowledge.
+
+\subsection{Disease, Pest and Invasive Species Detection with Seasonal Risk Prediction}
+
+\subsubsection{Leaf Disease and Pest Classification}
+The proposed CNN was trained using an 80:20 train--test split for
+20 epochs with the Adam optimizer and categorical cross-entropy loss.
+The model achieved 92.49\% training accuracy, 92.97\% validation
+accuracy, and 93.90\% test accuracy, indicating strong feature
+learning and good generalization. Training/validation curves showed
+steady accuracy increase and loss decrease, demonstrating stable
+convergence with minimal overfitting. The confusion matrix showed
+most predictions along the diagonal with only minor misclassifications
+among visually similar diseases.
+
+\subsubsection{Invasive Species Identification}
+A secondary CNN was developed to detect five invasive plant species
+(\emph{Lantana camara}, \emph{Tridax procumbens}, \emph{Mikania
+micrantha}, \emph{Mimosa diplotricha} and \emph{Sphagneticola
+trilobata}). The model achieved 91.49\% test accuracy, demonstrating
+effective automated identification of invasive plants in tea
+plantations.
+
+\subsubsection{Seasonal Risk and Advisory Chatbot}
+A seasonal disease prediction model trained on environmental factors
+(temperature, humidity, rainfall, season, region) achieved 73\%
+accuracy, with strong performance for Blister Blight and Helopeltis
+(Table~\ref{tab:seasonal}). A retrieval-based NLP advisory chatbot
+was integrated to allow farmers to ask questions and receive
+immediate guidance on diseases and treatments.
+
+\begin{table}[!t]
+\centering
+\caption{Seasonal Model Performance Metrics}
+\label{tab:seasonal}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Disease} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Blister Blight & 0.79 & 0.82 & 0.80 \\
+Brown Blight   & 0.71 & 0.69 & 0.70 \\
+Grey Blight    & 0.68 & 0.66 & 0.67 \\
+Helopeltis     & 0.81 & 0.77 & 0.79 \\
+Red Rust       & 0.70 & 0.73 & 0.71 \\
+\midrule
+\textbf{Average} & \textbf{0.74} & \textbf{0.73} & \textbf{0.73} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Yield Log-Book Digitization and Predictive Analytics}
+
+\subsubsection{Log-Book Digitization}
+The OCR model attains 65.6\% exact and 91.2\% partial cell-level
+accuracy (similarity $\geq 0.5$) on handwritten tea-yield log-book
+images, demonstrating strong performance in converting handwritten
+tables into structured Excel datasets. Precision, recall and F1 are
+computed at similarity thresholds $0.3$, $0.4$, $0.5$ and $0.6$,
+with $0.5$ adopted as the primary operating point. Detailed metrics
+are summarized in Table~\ref{tab:ocr}.
+
+\begin{table}[!t]
+\centering
+\caption{OCR Model Performance Metrics}
+\label{tab:ocr}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{cccc}
+\toprule
+\textbf{Threshold} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+0.3 & 0.94 & 0.93 & 0.93 \\
+0.4 & 0.92 & 0.92 & 0.92 \\
+0.5 & 0.91 & 0.91 & 0.91 \\
+0.6 & 0.88 & 0.87 & 0.87 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Monthly Yield Prediction}
+The forecasting framework was evaluated using SARIMA, SARIMAX and
+Prophet on field-wise monthly yield data for two mid-country estates.
+As summarized in Table~\ref{tab:yield}, SARIMAX achieved the best
+overall forecasting accuracy (MAPE $13.23\%$), while SARIMA provided
+intermediate performance and Prophet yielded higher error. SARIMAX's
+superiority highlights the value of exogenous variables such as
+rainfall and fertilizer history in improving tea-yield predictions.
+
+\begin{table}[!t]
+\centering
+\caption{Overall Yield Model Performance}
+\label{tab:yield}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{MAE} & \textbf{RMSE} & \textbf{MAPE (\%)} \\
+\midrule
+SARIMA  & 182.4 & 237.9 & 16.78 \\
+\textbf{SARIMAX} & \textbf{148.3} & \textbf{198.6} & \textbf{13.23} \\
+Prophet & 221.7 & 289.5 & 19.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Market Demand Forecasting and Smart Auction Planning}
+
+\subsubsection{Weekly Tea Price Forecasting}
+The forecasting framework was evaluated using ARIMA, SARIMAX and
+Prophet across three elevation categories (Low, Medium, High). As
+summarized in Table~\ref{tab:auction}, ARIMA achieved the best
+overall accuracy, reporting the lowest mean MAPE values of $4.28\%$
+(Low), $5.02\%$ (Medium) and $5.11\%$ (High). SARIMAX produced
+moderate performance while Prophet consistently resulted in higher
+error, indicating reduced suitability for weekly tea-price series
+under the current experimental settings. Rolling 1-step-ahead
+forecasting further improved stability and reduced long-horizon
+drift.
+
+\begin{table}[!t]
+\centering
+\caption{Overall Forecasting Performance (MAPE, \%)}
+\label{tab:auction}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Elevation} & \textbf{ARIMA} & \textbf{SARIMAX} & \textbf{Prophet} \\
+\midrule
+Low    & \textbf{4.28} & 5.91 & 7.65 \\
+Medium & \textbf{5.02} & 6.18 & 8.02 \\
+High   & \textbf{5.11} & 6.74 & 8.41 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection{Multi-Agent Smart Auction Planning}
+The RL-based MAS was evaluated in simulation using three trained
+agents (Buyer--DQN, Factory--PPO, Broker--PPO) jointly determining
+buyer action, factory reserve/volume strategy, and broker
+signal/commission per auction round. Across 100 end-to-end rounds
+the MAS achieved a $96.0\%$ clearance rate, with profitable outcomes
+in $63.0\%$ of factory rounds and $96.0\%$ of broker rounds. Under
+controlled rising/falling market scenarios, Buyer and Broker
+achieved $100\%$ directional decision accuracy, while broker
+commissions fell within the target range in $83.5\%$ of cases.
+Overall, results indicate stable multi-agent coordination and
+meaningful financial behavior, with reduced profitability under
+falling-market conditions reflecting realistic downside risk.
+
+% =========================================================
+% V. CONCLUSION
+% =========================================================
+\section{Conclusion}
+This study develops a modular, multi-modal AI framework targeting
+four operational challenges in Sri Lanka's mid-country tea sector:
+freshness grading, yield log-book digitization and forecasting,
+auction price forecasting and smart auction planning, and disease,
+pest and invasive-species detection with seasonal risk prediction.
+The four modules are trained and evaluated independently and
+integrated only at the application layer through a shared FastAPI
+backend rather than as a single end-to-end trained system. On their
+respective test sets, the modules reach $86.67\%$ accuracy for
+freshness classification, \textbf{mAP@0.5 $= 0.700$} for
+leaf-component detection, $93.90\%$ and $91.49\%$ accuracy for
+disease and invasive-species classification, $13.23\%$ MAPE for
+monthly yield, $4$--$5\%$ MAPE for elevation-wise weekly auction
+prices, and $65.6\%$ exact OCR accuracy. We position the framework
+as a promising starting point for AI-assisted decision-making rather
+than a ready-to-deploy decision-support tool. Before it can be
+considered operational, further work is needed: collecting larger
+and more balanced datasets (especially for weak classes such as
+\emph{Fresh\_Bud\_1} and \emph{Damage\_Spot}), conducting
+multi-estate field trials over multiple seasons, and validating
+outputs with TRI agronomists and smallholders.
+
+% =========================================================
+% REFERENCES (inline BibTeX-free for easy Overleaf compile)
+% =========================================================
+\begin{thebibliography}{99}
+
+\bibitem{ref1}
+Sri Lanka Tea Board, \emph{Annual Report 2021}. Colombo, Sri Lanka, 2021.
+
+\bibitem{ref2}
+Y.~Zhu, M.~Fu and Y.~Shi, ``Study on sorting technology of fresh tea
+leaves based on CNN model,'' in \emph{Proc. IEEE ICEMI}, 2019.
+
+\bibitem{ref3}
+X.~Zhao \emph{et al.}, ``A quality grade classification method for
+fresh tea leaves based on an improved YOLOv8x model,''
+\emph{Sci. Rep.}, vol.~14, art. 4166, 2024.
+
+\bibitem{ref4}
+L.~Mampitiya \emph{et al.}, ``Explainable AI to estimate the Sri
+Lankan tea crop yield,'' \emph{Smart Agric. Technol.}, vol.~11,
+art. 100999, 2025.
+
+\bibitem{ref5}
+C.~Ariyaratne \emph{et al.}, ``Automated model for predicting weekly
+tea auction prices at the Colombo Tea Auction,'' in \emph{Proc.
+ICAC}, 2024.
+
+\bibitem{ref6}
+H.~A.~C.~K.~Hettiarachchi and B.~M.~S.~G.~Banneheka, ``Time-series and
+ANN approaches for forecasting unit price of tea at Colombo
+auction,'' \emph{J. Natl. Sci. Found. Sri Lanka}, vol.~41, no.~1,
+pp.~35--40, 2013.
+
+\bibitem{ref7}
+E.~Obadaarachchi \emph{et al.}, ``GreenGuard: Mobile application for
+real-time tea-leaf disease detection,'' in \emph{Proc. ICAC}, 2024.
+
+\bibitem{ref8}
+H.~Rahman \emph{et al.}, ``Automated detection of tea-leaf diseases
+with CNN,'' \emph{Sci. Rep.}, vol.~14, art. 14097, 2024.
+
+\bibitem{ref9}
+Z.~Gao \emph{et al.}, ``Automation system for fresh tea-leaf
+sorting,'' 2017.
+
+\bibitem{ref10}
+J.~Sivalingam \emph{et al.}, ``tAssessee: Automatically assessing
+quality of tea leaves using image processing,'' in \emph{Proc.
+ICTer}, 2022.
+
+\bibitem{ref11}
+Y.~Qian \emph{et al.}, ``Fresh tea-leaf classification using deep
+learning,'' 2019.
+
+\bibitem{ref12}
+Z.~Yanyan, F.~Maosheng and S.~Yun, ``CNN-based tea-leaf sorting
+approach,'' 2019.
+
+\bibitem{ref13}
+H.~P.~A.~S.~S.~Kumarasinghe and B.~L.~Peiris, ``Forecasting annual
+tea production in Sri Lanka,'' \emph{Trop. Agric. Res.}, vol.~29,
+no.~1, pp.~99--110, 2018.
+
+\bibitem{ref14}
+A.~Batool \emph{et al.}, ``Hybrid simulation--ML approach to tea crop
+yield prediction,'' \emph{Appl. Sci.}, vol.~11, no.~15, art. 6925,
+2022.
+
+\bibitem{ref15}
+M.~A.~Wijeratne \emph{et al.}, ``Effects of environmental factors on
+growth and yield of tea in Sri Lanka,'' \emph{J. Natl. Sci. Found.
+Sri Lanka}, vol.~35, no.~1, pp.~21--29, 2007.
+
+\bibitem{ref16}
+C.~Kaundilya, D.~Chawla and Y.~Chopra, ``Automated text extraction
+from images using OCR,'' in \emph{Proc. INDIACom}, 2019.
+
+\bibitem{ref17}
+D.~Induruwage, C.~D.~Tilakaratne and S.~R.~M.~S.~P.~Rajapaksha,
+``Forecasting black-tea auction prices via common seasonal
+patterns,'' \emph{Sri Lankan J. Appl. Stat.}, vol.~16, no.~3,
+pp.~195--208, 2016.
+
+\bibitem{ref18}
+Y.~Zhao \emph{et al.}, ``Volume prediction of sorting center based on
+ARIMA--Random Forest,'' \emph{Int. J. Adv. Res. Comput. Sci.}, 2024.
+
+\bibitem{ref19}
+S.~Bhowmik, A.~K.~Talukdar and K.~K.~Sarma, ``Detection of disease in
+tea leaves using CNN,'' in \emph{Proc. ACTS}, 2020.
+
+\bibitem{ref20}
+S.~Sharath \emph{et al.}, ``Enhanced tea-leaf disease detection using
+deep learning,'' in \emph{Proc. ICETITE}, 2024.
+
+\bibitem{ref21}
+C.~Kariyawasam, L.~Kumar and S.~Ratnayake, ``Invasive plant species
+and range dynamics in Sri Lanka under climate change,''
+\emph{Entropy}, vol.~21, no.~6, art. 574, 2019.
+
+\bibitem{ref22}
+S.~Tibpromma \emph{et al.}, ``Climate--fungal pathogen modeling
+predicts loss of up to one-third of tea-growing areas,''
+\emph{Front. Cell. Infect. Microbiol.}, vol.~11, art. 610567, 2021.
+
+\end{thebibliography}
+
+\end{document}

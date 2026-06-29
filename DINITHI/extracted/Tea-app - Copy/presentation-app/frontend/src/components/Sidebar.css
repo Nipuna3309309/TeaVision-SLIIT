@@ -1,0 +1,141 @@
+.sidebar {
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 260px;
+  background: linear-gradient(180deg, #0d2818 0%, #1a472a 100%);
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+  box-shadow: 4px 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.sidebar-header {
+  padding: 2rem 1.5rem 1.5rem;
+  border-bottom: 1px solid rgba(144, 238, 144, 0.15);
+  text-align: center;
+}
+
+.sidebar-logo {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.sidebar-header h2 {
+  color: #90EE90;
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.sidebar-subtitle {
+  color: #7ab87a;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}
+
+.sidebar-nav {
+  flex: 1;
+  padding: 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #b8d4b8;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  width: 100%;
+  border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+  background: rgba(144, 238, 144, 0.08);
+  color: #90EE90;
+}
+
+.nav-item.active {
+  background: rgba(144, 238, 144, 0.15);
+  color: #90EE90;
+  border-left-color: #4CAF50;
+}
+
+.nav-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.nav-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.nav-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.nav-desc {
+  font-size: 0.75rem;
+  opacity: 0.7;
+  margin-top: 0.15rem;
+}
+
+/* Nav Divider */
+.nav-divider {
+  padding: 0.5rem 1rem 0.25rem;
+}
+
+.nav-divider span {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #5a8a5a;
+  font-weight: 600;
+}
+
+.nav-phone {
+  border: 1px dashed rgba(144, 238, 144, 0.3);
+  margin-top: 0.25rem;
+}
+
+.nav-phone:hover {
+  border-color: #90EE90;
+  background: rgba(144, 238, 144, 0.12);
+}
+
+.sidebar-footer {
+  padding: 1.25rem;
+  border-top: 1px solid rgba(144, 238, 144, 0.15);
+  text-align: center;
+}
+
+.sidebar-team p {
+  color: #7ab87a;
+  font-size: 0.7rem;
+  line-height: 1.5;
+}
+
+.sidebar-footer-sub {
+  font-size: 0.7rem;
+  color: #5a8a5a;
+  opacity: 0.7;
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    width: 220px;
+  }
+}

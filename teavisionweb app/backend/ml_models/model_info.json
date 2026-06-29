@@ -1,0 +1,62 @@
+{
+  "mlp": {
+    "name": "MLP Neural Network",
+    "train_acc": 100.0,
+    "test_acc": 86.67,
+    "f1": 86.85
+  },
+  "adaboost": {
+    "name": "AdaBoost",
+    "train_acc": 94.92,
+    "test_acc": 83.33,
+    "f1": 83.47
+  },
+  "logistic": {
+    "name": "Logistic Regression",
+    "train_acc": 94.07,
+    "test_acc": 83.33,
+    "f1": 83.62
+  },
+  "svm_rbf": {
+    "name": "SVM (RBF)",
+    "train_acc": 94.92,
+    "test_acc": 83.33,
+    "f1": 83.47
+  },
+  "svm_linear": {
+    "name": "SVM (Linear)",
+    "train_acc": 95.76,
+    "test_acc": 83.33,
+    "f1": 83.62
+  },
+  "naive_bayes": {
+    "name": "Naive Bayes",
+    "train_acc": 90.68,
+    "test_acc": 83.33,
+    "f1": 83.62
+  },
+  "random_forest": {
+    "name": "Random Forest",
+    "train_acc": 94.07,
+    "test_acc": 80.0,
+    "f1": 80.0
+  },
+  "gradient_boost": {
+    "name": "Gradient Boosting",
+    "train_acc": 99.15,
+    "test_acc": 76.67,
+    "f1": 75.68
+  },
+  "decision_tree": {
+    "name": "Decision Tree",
+    "train_acc": 95.76,
+    "test_acc": 76.67,
+    "f1": 76.86
+  },
+  "knn": {
+    "name": "KNN",
+    "train_acc": 90.68,
+    "test_acc": 76.67,
+    "f1": 77.06
+  }
+}

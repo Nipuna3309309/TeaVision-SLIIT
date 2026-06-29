@@ -1,0 +1,261 @@
+.dashboard-page {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.dash-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.dash-header h1 {
+  color: #90EE90;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.dash-header p {
+  color: #b8d4b8;
+  margin-top: 0.5rem;
+  font-size: 1rem;
+}
+
+/* Stats Row */
+.dash-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.dash-stat {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dash-stat-value {
+  display: block;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #1a472a;
+}
+
+.dash-stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 0.25rem;
+}
+
+/* Section Title */
+.dash-section-title {
+  color: #90EE90;
+  font-size: 1.3rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(144, 238, 144, 0.2);
+}
+
+/* Components Grid */
+.dash-components-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.dash-component-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.5rem;
+  border-top: 4px solid;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.dash-component-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+}
+
+.dash-comp-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.dash-comp-icon {
+  font-size: 2rem;
+}
+
+.dash-comp-student {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #999;
+  background: #f5f5f5;
+  padding: 0.25rem 0.6rem;
+  border-radius: 8px;
+}
+
+.dash-component-card h3 {
+  color: #1a472a;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  line-height: 1.4;
+}
+
+.dash-component-card p {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.dash-comp-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.dash-tech-tag {
+  font-size: 0.7rem;
+  padding: 0.2rem 0.5rem;
+  border: 1.5px solid;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.dash-comp-btn {
+  align-self: flex-start;
+  padding: 0.5rem 1.25rem;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: opacity 0.2s;
+}
+
+.dash-comp-btn:hover {
+  opacity: 0.85;
+}
+
+/* Models Grid */
+.dash-models-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.dash-models-section {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+.dash-models-section h3 {
+  color: #1a472a;
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid #e8f5e9;
+}
+
+.dash-model-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.dash-model-row:last-child {
+  border-bottom: none;
+}
+
+.dash-model-row.unavailable {
+  opacity: 0.4;
+}
+
+.dash-model-info {
+  flex: 1;
+}
+
+.dash-model-name {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  font-size: 0.9rem;
+}
+
+.dash-model-desc {
+  display: block;
+  font-size: 0.75rem;
+  color: #999;
+}
+
+.dash-model-stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.dash-model-acc {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #4CAF50;
+  background: #e8f5e9;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+}
+
+.dash-model-tag {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  background: #f0f0f0;
+  color: #666;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .dash-components-grid,
+  .dash-models-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dash-stats-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-page {
+    padding: 1rem;
+  }
+
+  .dash-stats-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash-stat-value {
+    font-size: 2rem;
+  }
+}

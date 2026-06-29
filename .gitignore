@@ -1,0 +1,75 @@
+# ==========================================
+# TeaVision - Comprehensive Global Gitignore
+# ==========================================
+
+# Python cache & virtual environments
+**/__pycache__/
+**/*.py[cod]
+**/*.pyc
+**/*.pyo
+**/.Python
+**/env/
+**/venv/
+**/.venv/
+
+# Environment / secrets
+**/.env
+**/*.env
+**/.env.local
+
+# Large ML model files (pt, pth, h5, keras, pkl, npy, bin, onnx)
+**/*.pt
+**/*.pth
+**/*.h5
+**/*.keras
+**/*.onnx
+**/*.weights
+**/*.pkl
+**/*.npy
+**/*.bin
+
+# Large datasets & run folders
+**/dataset_v4/
+**/roboflow_dataset_v4/
+**/tea_types_dataset/
+**/DIsease datasets/
+**/train/
+**/test/
+**/valid/
+**/runs/
+**/data/
+
+# Archives & build packages
+**/*.zip
+**/*.tar.gz
+**/*.tar
+**/*.apk
+**/*.jar
+
+# IDEs & System files
+**/.DS_Store
+**/Thumbs.db
+**/desktop.ini
+**/.vscode/
+**/.idea/
+**/.claude/
+
+# Node.js / Frontend builds / Android builds
+**/node_modules/
+**/dist/
+**/build/
+**/.next/
+**/.gradle/
+**/intermediates/
+**/kotlin/
+
+# Temp files
+**/NUL
+**/nul
+**/*.tmp
+**/*.temp
+
+# Large docs & presentations
+**/*.pptx
+**/*.xlsx
+**/*.docx
